@@ -90,18 +90,16 @@ def Registro(nombre):
     placeholder10_2.empty()
     placeholder11_2.empty()
     placeholder12_2.empty()
-
-    st.session_state.Registro=False
      
     if historial_2: 
-
+    
         st.session_state.opcion_menu = "Historial"
-        Historial.Historial("Ismael de Jesús Salazar Núñez")
+        st.rerun()
     
     elif edicion_2: 
-
+      
         st.session_state.opcion_menu = "Edicion"
-        Edicion.Edicion("Ismael de Jesús Salazar Núñez")
+        st.rerun()
         
     elif salir_2: 
 
