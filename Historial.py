@@ -228,6 +228,6 @@ def Historial(nombre):
         
     elif salir_3: 
 
-      st.session_state.Ingreso = False
+      st.session_state.Inicio = False
       st.switch_page("Inicio.py")
        
