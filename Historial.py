@@ -74,34 +74,72 @@ def Historial(nombre):
     
     categorias_validas_3 = categoria_3 # Toma únicamente las que el usuario marcó en el multiselect #
 
-  sub_categorias_3 = ["Todas"] + list(pd.read_sql(f"""SELECT DISTINCT sub_categoria FROM categorias WHERE categoria IN ({', '.join([f"'{c}'" for c in categorias_validas_3])})""", con).iloc[:, 0])
-  placeholder11_3 = st.empty() 
-  sub_categoria_3 = placeholder11_3.multiselect("Subcategoría",options=sub_categorias_3,key="sub_categoria_3")
-
-  if "Todas" in cuenta_3 and "Todas" in categoria_3:
+  if categorias_validas_3:
   
-    cuentas_validas_3 = ", ".join([f"'{p}'" for p in [q for q in cuentas_3 if q != "Todas"]])   
-    sub_categorias_validas_3 = ", ".join([f"'{r}'" for r in [s for s in sub_categorias_3 if s != "Todas"]])
-    data_3 = pd.read_sql(f"""SELECT CAST(id AS INTEGER), marca, nombre, fecha, cuenta, moneda, categoria, sub_categoria, CAST(monto AS FLOAT), observaciones FROM registro WHERE fecha >= '{fecha_de_inicio_3}' AND fecha <= '{fecha_de_finalizacion_3}' AND cuenta IN ({cuentas_validas_3}) AND sub_categoria IN ({sub_categorias_validas_3})""", con)
+    cat_sql = ", ".join([f"'{c}'" for c in categorias_validas_3])
+    sub_categorias_3 = ["Todas"] + list(pd.read_sql(f"SELECT DISTINCT sub_categoria FROM categorias WHERE categoria IN"f" ({cat_sql})",con,).iloc[:, 0])
+  
+  else:
+    
+    sub_categorias_3 = ["Todas"]
 
-  elif "Todas" in cuenta_3 and "Todas" not in sub_categoria_3:
+  placeholder11_3 = st.empty()
+  sub_categoria_3 = placeholder11_3.multiselect("Subcategoría", options=sub_categorias_3, key="sub_categoria_3")
 
-    cuentas_validas_3 = ", ".join([f"'{p}'" for p in [q for q in cuentas_3 if q != "Todas"]])   
-    sub_categorias_validas_3 = ", ".join([f"'{r}'" for r in [s for s in sub_categorias_3]])
-    data_3 = pd.read_sql(f"""SELECT CAST(id AS INTEGER), marca, nombre, fecha, cuenta, moneda, categoria, sub_categoria, CAST(monto AS FLOAT), observaciones FROM registro WHERE fecha >= '{fecha_de_inicio_3}' AND fecha <= '{fecha_de_finalizacion_3}' AND cuenta IN ({cuentas_validas_3}) AND sub_categoria IN ({sub_categorias_validas_3})""", con)
+  if cuenta_3 and sub_categoria_3:
 
-  elif "Todas" not in cuenta_3 and "Todas" in sub_categoria_3:
+    if "Todas" in cuenta_3 and "Todas" in sub_categoria_3:
+      cuentas_validas_3 = ", ".join([f"'{p}'" for p in [q for q in cuentas_3 if q != "Todas"]])
+      sub_categorias_validas_3 = ", ".join([f"'{r}'" for r in [s for s in sub_categorias_3 if s != "Todas"]])
+      data_3 = pd.read_sql(
+          "SELECT CAST(id AS INTEGER), marca, nombre, fecha, cuenta, moneda,"
+          " categoria, sub_categoria, CAST(monto AS FLOAT), observaciones FROM"
+          f" registro WHERE fecha >= '{fecha_de_inicio_3}' AND fecha <="
+          f" '{fecha_de_finalizacion_3}' AND cuenta IN ({cuentas_validas_3})"
+          f" AND sub_categoria IN ({sub_categorias_validas_3})",
+          con,
+      )
 
-    cuentas_validas_3 = ", ".join([f"'{p}'" for p in [q for q in cuentas_3]])   
-    sub_categorias_validas_3 = ", ".join([f"'{r}'" for r in [s for s in sub_categorias_3 if s != "Todas"]])
-    data_3 = pd.read_sql(f"""SELECT CAST(id AS INTEGER), marca, nombre, fecha, cuenta, moneda, categoria, sub_categoria, CAST(monto AS FLOAT), observaciones FROM registro WHERE fecha >= '{fecha_de_inicio_3}' AND fecha <= '{fecha_de_finalizacion_3}' AND cuenta IN ({cuentas_validas_3}) AND sub_categoria IN ({sub_categorias_validas_3})""", con)
+    elif "Todas" in cuenta_3 and "Todas" not in sub_categoria_3:
+      cuentas_validas_3 = ", ".join([f"'{p}'" for p in [q for q in cuentas_3 if q != "Todas"]])
+      sub_categorias_validas_3 = ", ".join([f"'{r}'" for r in [s for s in sub_categoria_3]])
+      data_3 = pd.read_sql(
+          "SELECT CAST(id AS INTEGER), marca, nombre, fecha, cuenta, moneda,"
+          " categoria, sub_categoria, CAST(monto AS FLOAT), observaciones FROM"
+          f" registro WHERE fecha >= '{fecha_de_inicio_3}' AND fecha <="
+          f" '{fecha_de_finalizacion_3}' AND cuenta IN ({cuentas_validas_3})"
+          f" AND sub_categoria IN ({sub_categorias_validas_3})",
+          con,
+      )
 
-  elif "Todas" not in cuenta_3 and "Todas" not in sub_categoria_3:
+    elif "Todas" not in cuenta_3 and "Todas" in sub_categoria_3:
+      cuentas_validas_3 = ", ".join([f"'{p}'" for p in [q for q in cuenta_3]])
+      sub_categorias_validas_3 = ", ".join([f"'{r}'" for r in [s for s in sub_categorias_3 if s != "Todas"]])
+      data_3 = pd.read_sql(
+          "SELECT CAST(id AS INTEGER), marca, nombre, fecha, cuenta, moneda,"
+          " categoria, sub_categoria, CAST(monto AS FLOAT), observaciones FROM"
+          f" registro WHERE fecha >= '{fecha_de_inicio_3}' AND fecha <="
+          f" '{fecha_de_finalizacion_3}' AND cuenta IN ({cuentas_validas_3})"
+          f" AND sub_categoria IN ({sub_categorias_validas_3})",
+          con,
+      )
 
-    cuentas_validas_3 = ", ".join([f"'{p}'" for p in [q for q in cuentas_3]])   
-    sub_categorias_validas_3 = ", ".join([f"'{r}'" for r in [s for s in sub_categorias_3]])
-    data_3 = pd.read_sql(f"""SELECT CAST(id AS INTEGER), marca, nombre, fecha, cuenta, moneda, categoria, sub_categoria, CAST(monto AS FLOAT), observaciones FROM registro WHERE fecha >= '{fecha_de_inicio_3}' AND fecha <= '{fecha_de_finalizacion_3}' AND cuenta IN ({cuentas_validas_3}) AND sub_categoria IN ({sub_categorias_validas_3})""", con)
+    elif "Todas" not in cuenta_3 and "Todas" not in sub_categoria_3:
+      cuentas_validas_3 = ", ".join([f"'{p}'" for p in [q for q in cuenta_3]])
+      sub_categorias_validas_3 = ", ".join([f"'{r}'" for r in [s for s in sub_categoria_3]])
+      data_3 = pd.read_sql(
+          "SELECT CAST(id AS INTEGER), marca, nombre, fecha, cuenta, moneda,"
+          " categoria, sub_categoria, CAST(monto AS FLOAT), observaciones FROM"
+          f" registro WHERE fecha >= '{fecha_de_inicio_3}' AND fecha <="
+          f" '{fecha_de_finalizacion_3}' AND cuenta IN ({cuentas_validas_3})"
+          f" AND sub_categoria IN ({sub_categorias_validas_3})",
+          con,
+      )
 
+  else:
+    data_3 = pd.DataFrame(
+        columns=["id","marca","nombre","fecha","cuenta","moneda","categoria","sub_categoria","monto","observaciones",])
+  
 # --------------------------------- Registros --------------------------------- #
 
   placeholder12_3 = st.empty()
