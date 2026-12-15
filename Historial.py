@@ -94,7 +94,7 @@ def Historial(nombre):
       data_3 = pd.read_sql(
           "SELECT CAST(id AS INTEGER), marca, nombre, fecha, cuenta, moneda,"
           " categoria, sub_categoria, CAST(monto AS FLOAT), observaciones FROM"
-          f" registro WHERE fecha >= '{fecha_de_inicio_3}' AND fecha <="
+          f" registros WHERE fecha >= '{fecha_de_inicio_3}' AND fecha <="
           f" '{fecha_de_finalizacion_3}' AND cuenta IN ({cuentas_validas_3})"
           f" AND sub_categoria IN ({sub_categorias_validas_3})",
           con,
@@ -106,7 +106,7 @@ def Historial(nombre):
       data_3 = pd.read_sql(
           "SELECT CAST(id AS INTEGER), marca, nombre, fecha, cuenta, moneda,"
           " categoria, sub_categoria, CAST(monto AS FLOAT), observaciones FROM"
-          f" registro WHERE fecha >= '{fecha_de_inicio_3}' AND fecha <="
+          f" registros WHERE fecha >= '{fecha_de_inicio_3}' AND fecha <="
           f" '{fecha_de_finalizacion_3}' AND cuenta IN ({cuentas_validas_3})"
           f" AND sub_categoria IN ({sub_categorias_validas_3})",
           con,
@@ -118,7 +118,7 @@ def Historial(nombre):
       data_3 = pd.read_sql(
           "SELECT CAST(id AS INTEGER), marca, nombre, fecha, cuenta, moneda,"
           " categoria, sub_categoria, CAST(monto AS FLOAT), observaciones FROM"
-          f" registro WHERE fecha >= '{fecha_de_inicio_3}' AND fecha <="
+          f" registros WHERE fecha >= '{fecha_de_inicio_3}' AND fecha <="
           f" '{fecha_de_finalizacion_3}' AND cuenta IN ({cuentas_validas_3})"
           f" AND sub_categoria IN ({sub_categorias_validas_3})",
           con,
@@ -131,7 +131,7 @@ def Historial(nombre):
       query = f"""
             SELECT CAST(id AS INTEGER), marca, nombre, fecha, cuenta, moneda,
                    categoria, sub_categoria, CAST(monto AS FLOAT), observaciones 
-            FROM registro 
+            FROM registros 
             WHERE fecha >= '{fecha_de_inicio_3}' 
               AND fecha <= '{fecha_de_finalizacion_3}' 
               AND cuenta IN ({cuentas_validas_3}) 
