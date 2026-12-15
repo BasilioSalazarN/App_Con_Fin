@@ -105,5 +105,5 @@ def Registro(nombre):
         
     elif salir_2: 
 
-      st.session_state.Inicio = False
-      st.switch_page("Inicio.py")
+        st.session_state.opcion_menu = None
+        st.rerun()
