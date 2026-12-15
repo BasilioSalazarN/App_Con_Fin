@@ -96,10 +96,12 @@ def Registro(nombre):
     if historial_2: 
                      
         Historial.Historial("Ismael de Jesús Salazar Núñez")
+        st.session_state.Historial=True
     
     elif edicion_2: 
         
         Edicion.Edicion("Ismael de Jesús Salazar Núñez")
+        st.session_state.Edicion=True
         
     elif salir_2: 
 
