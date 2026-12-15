@@ -67,6 +67,8 @@ if "Inicio" not in st.session_state:
 
 if registro_1 or historial_1 or edicion_1:
 
+    st.session_state.Inicio=True
+
     placeholder1_1.empty()
     placeholder2_1.empty()
     placeholder3_1.empty()
