@@ -37,7 +37,7 @@ def Historial(nombre):
   salir_3 = placeholder4_3.button("Salir",key="salir_3",use_container_width=True)
 
   placeholder5_3 = st.empty()
-  historial_3 = placeholder5_3.title("Historial",use_container_width=False)
+  historial_3 = placeholder5_3.title("Historial")
   
   default_date_3 = datetime.now(pytz.timezone('America/Guatemala'))
 
