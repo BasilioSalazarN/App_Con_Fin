@@ -163,10 +163,10 @@ def Historial(nombre):
     
 # --------------------------------- Resumen por Fecha --------------------------------- #
 
-    placeholder15_3 = st.empty()
-    resumen_fecha_3=placeholder15_3.subheader("Resumen por Fecha")  
+  placeholder15_3 = st.empty()
+  resumen_fecha_3=placeholder15_3.subheader("Resumen por Fecha")  
 
-    data_resumen_fecha_3 = data_3.groupby(["fecha"], as_index=False)["monto"].sum()
+  data_resumen_fecha_3 = data_3.groupby(["fecha"], as_index=False)["monto"].sum()
 
     if pivot_3 == 0 :
        
@@ -182,10 +182,10 @@ def Historial(nombre):
       
 # --------------------------------- Resumen por Cuenta --------------------------------- #
 
-    placeholder18_3 = st.empty()
-    resumen_cuenta_3=placeholder18_3.subheader("Resumen por Cuenta")  
+  placeholder18_3 = st.empty()
+  resumen_cuenta_3=placeholder18_3.subheader("Resumen por Cuenta")  
 
-    data_resumen_cuenta_3 = data_3.groupby(["cuenta"], as_index=False)["monto"].sum()
+  data_resumen_cuenta_3 = data_3.groupby(["cuenta"], as_index=False)["monto"].sum()
 
     if pivot_3 == 0 :
        
