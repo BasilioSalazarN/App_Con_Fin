@@ -61,10 +61,10 @@ def Historial(nombre):
     categorias_3 = ["Todas"] + list(pd.read_sql(f"SELECT DISTINCT categoria FROM categorias WHERE estado='{estado_3}'", con).iloc[:, 0])
 
   placeholder9_3 = st.empty() 
-  cuenta_3 = placeholder9_3.multiselect("Cuenta",options=cuentas_3,default=["Todas"],key="cuenta_3")
+  cuenta_3 = placeholder9_3.multiselect("Cuenta",options=cuentas_3,key="cuenta_3")
   
   placeholder10_3 = st.empty() 
-  categoria_3 = placeholder10_3.multiselect("Categoría",options=categorias_3,default=["Todas"],key="categoria_3")
+  categoria_3 = placeholder10_3.multiselect("Categoría",options=categorias_3,key="categoria_3")
 
   if "Todas" in categoria_3:  # Toma todas las categorías de lista_categorias (quitando "Todas" de la lista) #
    
@@ -76,7 +76,7 @@ def Historial(nombre):
 
   sub_categorias_3 = ["Todas"] + list(pd.read_sql(f"""SELECT DISTINCT sub_categoria FROM categorias WHERE categoria IN ({', '.join([f"'{c}'" for c in categorias_validas_3])})""", con).iloc[:, 0])
   placeholder11_3 = st.empty() 
-  sub_categoria_3 = placeholder11_3.multiselect("Subcategoría",options=sub_categorias_3,default=["Todas"],key="sub_categoria_3")
+  sub_categoria_3 = placeholder11_3.multiselect("Subcategoría",options=sub_categorias_3,key="sub_categoria_3")
 
   if "Todas" in cuenta_3 and "Todas" in categoria_3:
   
