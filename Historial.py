@@ -25,7 +25,7 @@ def Historial(nombre):
   con = psycopg2.connect(host=hostname,dbname= database,user= username,password=pwd,port= port_id)
 
   placeholder1_3= st.sidebar.empty()
-  titulo= placeholder1_3.title("Menú",use_container_width=True)
+  titulo= placeholder1_3.title("Menú")
 
   placeholder2_3 = st.sidebar.empty()
   registro_3 = placeholder2_3.button("Registro",key="registro_3",use_container_width=True)
