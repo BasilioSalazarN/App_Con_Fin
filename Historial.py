@@ -171,7 +171,7 @@ def Historial(nombre):
 
     else:
                    
-      fig_cuenta = px.bar(data_resumen_fecha_3, x="fecha", y="monto", text="monto", color="cuenta", barmode="group")
+      fig_cuenta = px.bar(data_resumen_fecha_3, x="fecha", y="monto", text="monto", barmode="group")
       fig_cuenta.update_traces(textposition="outside")
       placeholder17_3 = st.empty()
       grafico_cuenta= placeholder17_3.plotly_chart(fig_cuenta)
@@ -200,7 +200,7 @@ def Historial(nombre):
 # --------------------------------- Resumen por Categoría --------------------------------- #
 
     placeholder21_3 = st.empty()
-    resumen_categoria_3=placeholder18_3.subheader("Resumen por Categoría")  
+    resumen_categoria_3=placeholder21_3.subheader("Resumen por Categoría")  
 
     data_resumen_categoria_3 = data_3.groupby(["categoria"], as_index=False)["monto"].sum()
 
