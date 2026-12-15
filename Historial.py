@@ -48,7 +48,7 @@ def Historial(nombre):
   fecha_de_finalizacion_3 = placeholder7_3.date_input("Fecha de Finalización",value=default_date_3,key="fecha_de_finalizacion_3")
 
   placeholder8_3 = st.empty()
-  estado_3 = placeholder8_3.selectbox("Estado Categorías",options=("Activo","Inactivo","Ambas"),default=["Activo"],key="estado_3")
+  estado_3 = placeholder8_3.selectbox("Estado Categorías",options=("Activo","Inactivo","Ambas"),index=0,key="estado_3")
 
   if estado_3 == "Ambas": # Condicional según el estado #
     
