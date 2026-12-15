@@ -67,15 +67,12 @@ if "opcion_menu" not in st.session_state:
 
 if registro_1:
     st.session_state.opcion_menu = "Registro"
-    st.session_state.Registro = False
   
 elif historial_1:
     st.session_state.opcion_menu = "Historial"
-    st.session_state.Historial = False
   
 elif edicion_1:
     st.session_state.opcion_menu = "Edicion"
-    st.session_state.Edicion = False
 
 if st.session_state.opcion_menu is not None:
 
