@@ -64,7 +64,7 @@ def Historial(nombre):
   cuenta_3 = placeholder9_3.multiselect("Cuenta",options=cuentas_3,default=["Todas"],key="cuenta_3")
   
   placeholder10_3 = st.empty() 
-  categoria_3 = placeholder10_3.multiselect("Categoría",options=categoria_3,default=["Todas"],key="categoria_3")
+  categoria_3 = placeholder10_3.multiselect("Categoría",options=categorias_3,default=["Todas"],key="categoria_3")
 
   if "Todas" in categoria_3:  # Toma todas las categorías de lista_categorias (quitando "Todas" de la lista) #
    
