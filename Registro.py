@@ -69,7 +69,7 @@ def Registro(nombre):
     
     marca_2= datetime.now(pytz.timezone('America/Guatemala')).strftime("%Y-%m-%d %H:%M:%S")
     
-    moneda_2= pd.read_sql(f"select moneda from cuentas where cuenta ='{cuenta_2}'",con)
+    moneda_2= pd.read_sql(f"select moneda from cuentas where cuenta ='{cuenta_2}'",con).iloc[0, 0]
     
     con.cursor().execute(f"INSERT INTO registros (marca,nombre,fecha,cuenta,moneda,categoria,sub_categoria,monto,observaciones)VALUES('{marca_2}','{nombre}','{fecha_2}','{cuenta_2}','{moneda_2}','{categoria_2}','{sub_categoria_2}','{monto_2}','{observaciones_2}')")
     con.commit()                                                                                            
