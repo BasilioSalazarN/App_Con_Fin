@@ -214,18 +214,17 @@ def Historial(nombre):
       placeholder17_3.empty()  
       placeholder20_3.empty()         
       placeholder23_3.empty()   
-      
-    st.session_state.Historial=False
      
     if registro_3: 
 
-        st.session_state.opcion_menu = "Registro"             
-        Registro.Registro("Ismael de Jesús Salazar Núñez")
+        st.session_state.opcion_menu = "Registro"
+        st.rerun()
     
     elif edicion_3: 
+    
         st.session_state.opcion_menu = "Edicion"
-        Edicion.Edicion("Ismael de Jesús Salazar Núñez")
-        
+        st.rerun()
+      
     elif salir_3: 
 
         st.session_state.opcion_menu = None
