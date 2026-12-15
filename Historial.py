@@ -146,10 +146,9 @@ def Historial(nombre):
   
 # --------------------------------- Registros --------------------------------- #
 
- placeholder12_3 = st.empty()
- registros_3=placeholder12_3.subheader("Registros")   
-
- pivot_3=len(data_3.iloc[:,0])
+  placeholder12_3 = st.empty()
+  registros_3=placeholder12_3.subheader("Registros")   
+  pivot_3=len(data_3.iloc[:,0])
 
   if pivot_3==0:
        
@@ -168,17 +167,17 @@ def Historial(nombre):
 
   data_resumen_fecha_3 = data_3.groupby(["fecha"], as_index=False)["monto"].sum()
 
-    if pivot_3 == 0 :
+  if pivot_3 == 0 :
        
-      placeholder16_3 = st.empty()
-      error_resumen_fecha_3= placeholder16_3.error('No existen registros para mostrar')
+    placeholder16_3 = st.empty()
+    error_resumen_fecha_3= placeholder16_3.error('No existen registros para mostrar')
 
-    else:
+  else:
                    
-      fig_cuenta = px.bar(data_resumen_fecha_3, x="fecha", y="monto", text="monto", barmode="group")
-      fig_cuenta.update_traces(textposition="outside")
-      placeholder17_3 = st.empty()
-      grafico_cuenta= placeholder17_3.plotly_chart(fig_cuenta)
+    fig_cuenta = px.bar(data_resumen_fecha_3, x="fecha", y="monto", text="monto", barmode="group")
+    fig_cuenta.update_traces(textposition="outside")
+    placeholder17_3 = st.empty()
+    grafico_cuenta= placeholder17_3.plotly_chart(fig_cuenta)
       
 # --------------------------------- Resumen por Cuenta --------------------------------- #
 
@@ -187,42 +186,41 @@ def Historial(nombre):
 
   data_resumen_cuenta_3 = data_3.groupby(["cuenta"], as_index=False)["monto"].sum()
 
-    if pivot_3 == 0 :
+  if pivot_3 == 0 :
        
-      placeholder19_3 = st.empty()
-      error_resumen_cuenta_3= placeholder19_3.error('No existen registros para mostrar')
+    placeholder19_3 = st.empty()
+    error_resumen_cuenta_3= placeholder19_3.error('No existen registros para mostrar')
 
-    else:
+  else:
          
-      total_cuenta = pd.DataFrame({"cuenta": ["Total"],"monto": [data_resumen_cuenta_3["monto"].sum()]})
+    total_cuenta = pd.DataFrame({"cuenta": ["Total"],"monto": [data_resumen_cuenta_3["monto"].sum()]})
    
-      fig_cuenta = px.bar(pd.concat([data_resumen_cuenta_3, total_cuenta], ignore_index=True), x="monto", y="cuenta", text="monto", color="cuenta")
-      fig_cuenta.update_traces(textposition="outside")
-      placeholder20_3 = st.empty()
-      grafico_cuenta= placeholder20_3.plotly_chart(fig_cuenta)
+    fig_cuenta = px.bar(pd.concat([data_resumen_cuenta_3, total_cuenta], ignore_index=True), x="monto", y="cuenta", text="monto", color="cuenta")
+    fig_cuenta.update_traces(textposition="outside")
+    placeholder20_3 = st.empty()
+    grafico_cuenta= placeholder20_3.plotly_chart(fig_cuenta)
 
 # --------------------------------- Resumen por Categoría --------------------------------- #
 
-    placeholder21_3 = st.empty()
-    resumen_categoria_3=placeholder21_3.subheader("Resumen por Categoría")  
+  placeholder21_3 = st.empty()
+  resumen_categoria_3=placeholder21_3.subheader("Resumen por Categoría")  
 
-    data_resumen_categoria_3 = data_3.groupby(["categoria"], as_index=False)["monto"].sum()
+  data_resumen_categoria_3 = data_3.groupby(["categoria"], as_index=False)["monto"].sum()
 
-    if pivot_3 == 0 :
+  if pivot_3 == 0 :
        
-      placeholder22_3 = st.empty()
-      error_resumen_categoria_3= placeholder22_3.error('No existen registros para mostrar')
-
-    else:
+    placeholder22_3 = st.empty()
+    error_resumen_categoria_3= placeholder22_3.error('No existen registros para mostrar')
+    
+  else:
          
-      total_categoria = pd.DataFrame({"categoria": ["Total"],"monto": [data_resumen_cuenta_3["monto"].sum()]})
+    total_categoria = pd.DataFrame({"categoria": ["Total"],"monto": [data_resumen_cuenta_3["monto"].sum()]})
    
-      fig_categoria = px.bar(pd.concat([data_resumen_categoria_3, total_categoria], ignore_index=True), x="monto", y="categoria", text="monto", color="categoria")
-      fig_categoria.update_traces(textposition="outside")
-      placeholder23_3 = st.empty()
-      grafico_categoria= placeholder23_3.plotly_chart(fig_categoria)
-
-          
+    fig_categoria = px.bar(pd.concat([data_resumen_categoria_3, total_categoria], ignore_index=True), x="monto", y="categoria", text="monto", color="categoria")
+    fig_categoria.update_traces(textposition="outside")
+    placeholder23_3 = st.empty()
+    grafico_categoria= placeholder23_3.plotly_chart(fig_categoria)
+      
 # --------------------------------- Cambio de Ventana --------------------------------- #
     
   if registro_3 or edicion_3 or salir_3 :
