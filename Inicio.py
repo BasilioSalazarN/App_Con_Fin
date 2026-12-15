@@ -68,6 +68,8 @@ if registro_1 or historial_1 or edicion_1:
     placeholder2_1.empty()
     placeholder3_1.empty()
 
+    pivot= pivot + 1
+
     st.session_state.Registro=False
     st.session_state.Historial=False
     st.session_state.Edicion=False       
