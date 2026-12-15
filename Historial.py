@@ -146,10 +146,10 @@ def Historial(nombre):
   
 # --------------------------------- Registros --------------------------------- #
 
-  placeholder12_3 = st.empty()
-  registros_3=placeholder12_3.subheader("Registros")   
+ placeholder12_3 = st.empty()
+ registros_3=placeholder12_3.subheader("Registros")   
 
-  pivot_3=len(data_3.iloc[:,0])
+ pivot_3=len(data_3.iloc[:,0])
 
   if pivot_3==0:
        
