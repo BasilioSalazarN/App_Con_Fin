@@ -127,15 +127,19 @@ def Historial(nombre):
     elif "Todas" not in cuenta_3 and "Todas" not in sub_categoria_3:
       cuentas_validas_3 = ", ".join([f"'{p}'" for p in [q for q in cuenta_3]])
       sub_categorias_validas_3 = ", ".join([f"'{r}'" for r in [s for s in sub_categoria_3]])
-      data_3 = pd.read_sql(
-          "SELECT CAST(id AS INTEGER), marca, nombre, fecha, cuenta, moneda,"
-          " categoria, sub_categoria, CAST(monto AS FLOAT), observaciones FROM"
-          f" registro WHERE fecha >= '{fecha_de_inicio_3}' AND fecha <="
-          f" '{fecha_de_finalizacion_3}' AND cuenta IN ({cuentas_validas_3})"
-          f" AND sub_categoria IN ({sub_categorias_validas_3})",
-          con,
-      )
 
+      query = f"""
+            SELECT CAST(id AS INTEGER), marca, nombre, fecha, cuenta, moneda,
+                   categoria, sub_categoria, CAST(monto AS FLOAT), observaciones 
+            FROM registro 
+            WHERE fecha >= '{fecha_de_inicio_3}' 
+              AND fecha <= '{fecha_de_finalizacion_3}' 
+              AND cuenta IN ({cuentas_validas_3}) 
+              AND sub_categoria IN ({sub_categorias_validas_3})
+        """
+      st.code(query)  # Muestra la consulta exacta en pantalla para ver el fallo
+      data_3 = pd.read_sql(query, con)
+  
   else:
     data_3 = pd.DataFrame(
         columns=["id","marca","nombre","fecha","cuenta","moneda","categoria","sub_categoria","monto","observaciones",])
