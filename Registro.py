@@ -26,13 +26,13 @@ def Registro(nombre):
   titulo= placeholder1_2.title("Menú")
 
   placeholder2_2 = st.sidebar.empty()
-  historial_2 = placeholder2_2.button("Historial",key="historial_2")
+  historial_2 = placeholder2_2.button("Historial",key="historial_2", use_container_width=True)
 
   placeholder3_2 = st.sidebar.empty()
-  edicion_2 = placeholder3_2.button("Edición",key="edicion_2")
+  edicion_2 = placeholder3_2.button("Edición",key="edicion_2",use_container_width=True)
 
   placeholder4_2 = st.sidebar.empty()
-  salir_2 = placeholder4_2.button("Salir",key="salir_2")
+  salir_2 = placeholder4_2.button("Salir",key="salir_2",use_container_width=True)
   
   placeholder5_2 = st.empty()
   registro_7 = placeholder5_2.title("Registro")
