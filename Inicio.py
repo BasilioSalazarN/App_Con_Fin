@@ -62,10 +62,21 @@ historial_1 = placeholder3_1.button("Historial",key="historial_1",use_container_
 placeholder4_1 = st.sidebar.empty()
 edicion_1 = placeholder4_1.button("Edición",key="edicion_1",use_container_width=True)
 
-if "Inicio" not in st.session_state:
-     st.session_state.Inicio = False
+if "opcion_menu" not in st.session_state:
+    st.session_state.opcion_menu = None
 
-if registro_1 or historial_1 or edicion_1:
+if registro_1:
+    st.session_state.opcion_menu = "Registro"
+    st.session_state.Registro = False
+elif historial_1:
+    st.session_state.opcion_menu = "Historial"
+    st.session_state.Historial = False
+elif edicion_1:
+    st.session_state.opcion_menu = "Edicion"
+    st.session_state.Edicion = False
+
+
+if st.session_state.opcion_menu is not None:
 
     st.session_state.Inicio=True
 
@@ -75,32 +86,28 @@ if registro_1 or historial_1 or edicion_1:
     placeholder4_1.empty()
 
     pivot= pivot + 1
-
-    st.session_state.Registro=False
-    st.session_state.Historial=False
-    st.session_state.Edicion=False       
     
-    if registro_1: 
+    if st.session_state.opcion_menu == "Registro": 
                      
         Registro.Registro("Ismael de Jesús Salazar Núñez")
     
-    elif historial_1: 
+    elif st.session_state.opcion_menu == "Historial": 
         
         Historial.Historial("Ismael de Jesús Salazar Núñez")
         
-    elif edicion_1: 
+    elif st.session_state.opcion_menu == "Edicion": 
 
         Edicion.Edicion("Ismael de Jesús Salazar Núñez")
-        
-# ----- Mensajes Generales ---- #
+
+# --------------------------------- Mensaje General --------------------------------- #
      
 if pivot!=1:
     
      st.title("Aplicación de Control Financiero")
     
      st.image(Image.open("logo.png"))
-
-# ----- Pie de Página ---- #
+  
+# --------------------------------- Pie de Página --------------------------------- #
 
 footer = """
     <style>
@@ -123,7 +130,7 @@ footer = """
 
     </style>
     <div class="footer">
-        <p>V.1.1 © 2026 Basilio Antonio Salazar Núñez | <a href="https://www.linkedin.com/in/basiliosalazarn%C3%BA%C3%B1ez/" target="_blank">Contacto del autor</a></p>
+        <p>V.1.1 © 2026 Basilio Antonio Salazar Núñez | <a href="https://linkedin.com" target="_blank">Contacto del autor</a></p>
     </div>
 """
 st.markdown(footer, unsafe_allow_html=True)
