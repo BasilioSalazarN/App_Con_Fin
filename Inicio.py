@@ -50,14 +50,17 @@ uri=st.secrets.db_credentials.URI
 
 pivot=0 # Se requiere para mantener las indicaciones generales #
 
-placeholder1_1 = st.sidebar.empty()
-registro_1 = placeholder1_1.button("Registro",key="registro_1")
+placeholder1_1= st.sidebar.empty()
+titulo_1= placeholder1_1.title("Menú")
 
 placeholder2_1 = st.sidebar.empty()
-historial_1 = placeholder2_1.button("Historial",key="historial_1")
+registro_1 = placeholder2_1.button("Registro",key="registro_1",use_container_width=True)
 
 placeholder3_1 = st.sidebar.empty()
-edicion_1 = placeholder3_1.button("Edición",key="edicion_1")
+historial_1 = placeholder3_1.button("Historial",key="historial_1")
+
+placeholder4_1 = st.sidebar.empty()
+edicion_1 = placeholder4_1.button("Edición",key="edicion_1")
 
 if "Inicio" not in st.session_state:
      st.session_state.Inicio = False
@@ -67,6 +70,7 @@ if registro_1 or historial_1 or edicion_1:
     placeholder1_1.empty()
     placeholder2_1.empty()
     placeholder3_1.empty()
+    placeholder4_1.empty()
 
     pivot= pivot + 1
 
