@@ -25,24 +25,24 @@ def Historial(nombre):
   con = psycopg2.connect(host=hostname,dbname= database,user= username,password=pwd,port= port_id)
 
   placeholder1_3= st.sidebar.empty()
-  titulo= placeholder1_3.title("Menú")
+  titulo= placeholder1_3.title("Menú",use_container_width=True)
 
   placeholder2_3 = st.sidebar.empty()
-  registro_3 = placeholder2_3.button("Registro",key="registro_3")
+  registro_3 = placeholder2_3.button("Registro",key="registro_3",use_container_width=True)
 
   placeholder3_3 = st.sidebar.empty()
-  edicion_3 = placeholder3_3.button("Edición",key="edicion_3")
+  edicion_3 = placeholder3_3.button("Edición",key="edicion_3",use_container_width=True)
 
   placeholder4_3 = st.sidebar.empty()
-  salir_3 = placeholder4_3.button("Salir",key="salir_3")
+  salir_3 = placeholder4_3.button("Salir",key="salir_3",use_container_width=True)
 
   placeholder5_3 = st.empty()
-  historial_3 = placeholder5_3.title("Historial")
+  historial_3 = placeholder5_3.title("Historial",use_container_width=False)
   
   default_date_3 = datetime.now(pytz.timezone('America/Guatemala'))
 
   placeholder6_3 = st.empty()
-  fecha_de_inicio_3 = placeholder6_3.date_input("Fecha de Inicio",value=default_date_3,key="fecha_de_inicio_3")
+  fecha_de_inicio_3 = placeholder6_3.date_input("Fecha de Inicio",value=default_date_3,key="fecha_de_inicio_3",use_container_width=False)
 
   placeholder7_3 = st.empty()
   fecha_de_finalizacion_3 = placeholder7_3.date_input("Fecha de Finalización",value=default_date_3,key="fecha_de_finalizacion_3")
