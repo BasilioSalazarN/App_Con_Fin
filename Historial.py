@@ -42,7 +42,7 @@ def Historial(nombre):
   default_date_3 = datetime.now(pytz.timezone('America/Guatemala'))
 
   placeholder6_3 = st.empty()
-  fecha_de_inicio_3 = placeholder6_3.date_input("Fecha de Inicio",value=default_date_3,key="fecha_de_inicio_3",use_container_width=True)
+  fecha_de_inicio_3 = placeholder6_3.date_input("Fecha de Inicio",value=default_date_3,key="fecha_de_inicio_3")
 
   placeholder7_3 = st.empty()
   fecha_de_finalizacion_3 = placeholder7_3.date_input("Fecha de Finalización",value=default_date_3,key="fecha_de_finalizacion_3")
