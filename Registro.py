@@ -94,14 +94,14 @@ def Registro(nombre):
     st.session_state.Registro=False
      
     if historial_2: 
-                     
+
+        st.session_state.opcion_menu = "Historial"
         Historial.Historial("Ismael de Jesús Salazar Núñez")
-        st.session_state.Historial=True
     
     elif edicion_2: 
-        
+
+        st.session_state.opcion_menu = "Edicion"
         Edicion.Edicion("Ismael de Jesús Salazar Núñez")
-        st.session_state.Edicion=True
         
     elif salir_2: 
 
