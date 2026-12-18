@@ -13,6 +13,32 @@ import Registro,Edicion
 
 def Edicion(nombre):
 
+
+
+  import pandas as pd
+import streamlit as st
+
+df = pd.DataFrame({
+    "ID": [1, 2, 3],
+    "Categoría": ["Alimentación", "Transporte", "Servicios"],
+    "Monto": [15000.0, 5000.0, 22000.0],
+    "Activo": [True, True, False],
+})
+
+# Muestra la tabla editable y guarda los cambios en 'df_editado'
+df_editado = st.data_editor(
+    df,
+    num_rows="dynamic",  # Permite agregar y eliminar filas
+    disabled=["ID"],  # Bloquea columnas que no quieres que se editen
+    use_container_width=True,
+    key="editor_datos",
+)
+
+# Botón para confirmar y procesar los cambios (por ejemplo, guardar en SQL)
+if st.button("Guardar cambios"):
+  st.write("Datos actualizados:")
+  st.dataframe(df_editado)
+
 # --------------------------------- Conexión, Botones y Memoria --------------------------------- #
 
   uri=st.secrets.db_credentials.URI
