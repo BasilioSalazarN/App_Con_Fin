@@ -11,7 +11,7 @@ import plotly.express as px
 from urllib.parse import urlparse
 import Registro,Historial
 
-def Historial(nombre):
+def Edicion(nombre):
 
 # --------------------------------- Conexión, Botones y Memoria --------------------------------- #
 
