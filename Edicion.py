@@ -41,57 +41,48 @@ def Historial(nombre):
   placeholder5_4 = st.empty()
   cuentas_4 = placeholder5_4.title("Cuentas")
 
-  data_cuentas_3 = pd.read_sql("SELECT CAST(id AS INTEGER), cuenta, moneda, estado FROM cuentas ,con,)
-
-  df_editado = st.data_editor(data_cuentas_3,num_rows="dynamic", disabled=["id"], hide_index=True,use_container_width=True,key="editor_registros",)
-
-# 3. Botón para guardar los cambios en la base de datos
-if st.button("Guardar cambios"):
-  # Aquí va la lógica para actualizar la tabla 'registros' en SQL usando df_editado
-  st.success("Cambios listos para guardar.")
+  data_cuentas_4 = pd.read_sql("SELECT CAST(id AS INTEGER) AS id, cuenta, moneda, estado FROM cuentas", con)
   
-  data_cuentas_3 = pd.read_sql(
-          "SELECT CAST(id AS INTEGER), marca, nombre, fecha, cuenta, moneda,"
-          " categoria, sub_categoria, CAST(monto AS FLOAT), observaciones FROM"
-          f" registros WHERE fecha >= '{fecha_de_inicio_3}' AND fecha <="
-          f" '{fecha_de_finalizacion_3}' AND cuenta IN ({cuentas_validas_3})"
-          f" AND sub_categoria IN ({sub_categorias_validas_3})",
-          con,
-      )
+  placeholder6_4 = st.empty()
+  data_editado_cuentas_4 = placeholder6_4.data_editor(data_cuentas_4, num_rows="dynamic",disabled=["id"],hide_index=True,use_container_width=True,key="  data_editado_cuentas_4",)
 
+  # --------------------------------- Categorías --------------------------------- #
 
+  placeholder7_4 = st.empty()
+  categorias_4 = placeholder7_4.title("Categorías")
 
+  data_categorias_4 = pd.read_sql("SELECT CAST(id AS INTEGER) AS id, categoria, sub_categoria, estado FROM categorias", con)
 
-
-
-# Muestra la tabla editable y guarda los cambios en 'df_editado'
-df_editado = st.data_editor(
-    df,
-    num_rows="dynamic",  # Permite agregar y eliminar filas
-    disabled=["ID"],  # Bloquea columnas que no quieres que se editen
-    use_container_width=True,
-    key="editor_datos",
-)
-
-# Botón para confirmar y procesar los cambios (por ejemplo, guardar en SQL)
-if st.button("Guardar cambios"):
-  st.write("Datos actualizados:")
-  st.dataframe(df_editado)
-
+  placeholder8_4 = st.empty()
+  data_editado_categorias_4 = placeholder8_4.data_editor(data_categorias_4, num_rows="dynamic",disabled=["id"],hide_index=True,use_container_width=True,key="data_editado_categorias_4",)
   
 # --------------------------------- Registros --------------------------------- #
 
+  placeholder9_4 = st.empty()
+  registros_4 = placeholder9_4.title("Registros")
 
-# --------------------------------- Resumen por Fecha --------------------------------- #
+  data_registros_4 = pd.read_sql("SELECT CAST(id AS INTEGER) AS id, categoria, sub_categoria, estado FROM categorias", con)
 
-      
-# --------------------------------- Resumen por Cuenta --------------------------------- #
+  placeholder10_4 = st.empty()
+  data_editado_registros_4 = placeholder10_4.data_editor(data_registros_4, num_rows="dynamic",disabled=["id"],hide_index=True,use_container_width=True,key="data_editado_registros_4",)
+  
 
 
-# --------------------------------- Resumen por Categoría --------------------------------- #
+
+
 
 
 # --------------------------------- Cambio de Ventana --------------------------------- #
+
+
+    if st.button("Guardar cambios", key="btn_guardar_cuentas"):
+    st.write("Datos actualizados:")
+    st.dataframe(data_editado_cuentas_4)
+
+  
+  if st.button("Guardar cambios", key="btn_guardar_cuentas"):
+    st.write("Datos actualizados:")
+    st.dataframe(data_editado_cuentas_4)
     
   if registro_3 or edicion_3 or salir_3 :
     
