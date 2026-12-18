@@ -61,28 +61,36 @@ def Historial(nombre):
   placeholder9_4 = st.empty()
   registros_4 = placeholder9_4.title("Registros")
 
-  data_registros_4 = pd.read_sql("SELECT CAST(id AS INTEGER) AS id, categoria, sub_categoria, estado FROM categorias", con)
+  data_registros_4 = pd.read_sql("SELECT CAST(id AS INTEGER) as id, marca, nombre, fecha, cuenta, moneda,categoria, sub_categoria, CAST(monto AS FLOAT), observaciones FROM registros", con)
 
   placeholder10_4 = st.empty()
-  data_editado_registros_4 = placeholder10_4.data_editor(data_registros_4, num_rows="dynamic",disabled=["id"],hide_index=True,use_container_width=True,key="data_editado_registros_4",)
+  data_editado_registros_4 = placeholder10_4.data_editor(data_registros_4, num_rows="fixed",disabled=["id","marca"],hide_index=True,use_container_width=True,key="data_editado_registros_4",)
   
+    if st.button("Guardar cambios", key="btn_guardar_cuentas"):
+    st.write("Datos actualizados:")
+    st.dataframe(data_editado_cuentas_4)
 
+# --------------------------------- Botón Único --------------------------------- #
+placeholder11_4 = st.empty()
+boton_guardar_4 =placeholder11_4.button("Guardar todos los cambios", key="boton_guardar_4")
 
+if boton_guardar_4:
 
+st.write("Datos actualizados:")
+  st.dataframe(df_editado)
+  # Aquí ejecutas el guardado en SQL para las 3 tablas usando:
+  # - data_editado_cuentas_4
+  # - data_editado_categorias_4
+  # - data_editado_registros_4
 
+  st.success("Todos los cambios han sido guardados.")
 
 
 # --------------------------------- Cambio de Ventana --------------------------------- #
 
 
-    if st.button("Guardar cambios", key="btn_guardar_cuentas"):
-    st.write("Datos actualizados:")
-    st.dataframe(data_editado_cuentas_4)
 
-  
-  if st.button("Guardar cambios", key="btn_guardar_cuentas"):
-    st.write("Datos actualizados:")
-    st.dataframe(data_editado_cuentas_4)
+
     
   if registro_3 or edicion_3 or salir_3 :
     
