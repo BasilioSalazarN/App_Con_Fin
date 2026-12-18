@@ -9,7 +9,6 @@ import pytz
 import plotly.graph_objects as go
 import plotly.express as px
 from urllib.parse import urlparse
-import Registro,Edicion
 
 def Historial(nombre):
 
