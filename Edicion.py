@@ -9,7 +9,7 @@ import pytz
 import plotly.graph_objects as go
 import plotly.express as px
 from urllib.parse import urlparse
-import Registro,Edicion
+import Registro,Historial
 
 def Historial(nombre):
 
@@ -71,28 +71,31 @@ def Historial(nombre):
     st.dataframe(data_editado_cuentas_4)
 
 # --------------------------------- Botón Único --------------------------------- #
+  
 placeholder11_4 = st.empty()
 boton_guardar_4 =placeholder11_4.button("Guardar todos los cambios", key="boton_guardar_4")
 
 if boton_guardar_4:
+  
+  try:
+    
+    sincronizar_tabla_sql(con=con, nombre_tabla="cuentas", df_original=data_cuentas_4, key_editor="data_editado_cuentas_4", columnas_editables=["cuenta", "moneda", "estado"],)
 
-st.write("Datos actualizados:")
-  st.dataframe(df_editado)
-  # Aquí ejecutas el guardado en SQL para las 3 tablas usando:
-  # - data_editado_cuentas_4
-  # - data_editado_categorias_4
-  # - data_editado_registros_4
+    sincronizar_tabla_sql(con=con,nombre_tabla="categorias",df_original=data_categorias_4,key_editor="data_editado_categorias_4", columnas_editables=["categoria", "sub_categoria", "estado"],)
 
-  st.success("Todos los cambios han sido guardados.")
+    sincronizar_tabla_sql(con=con,nombre_tabla="registros",df_original=data_registros_4, key_editor="data_editado_registros_4",columnas_editables=["marca","nombre","fecha","cuenta","moneda","categoria","sub_categoria","monto","observaciones",],)
+
+    st.success("Todos los cambios han sido guardados en la base de datos")
+    st.rerun()  # Recarga las tablas limpiando el estado de edición y trayendo los nuevos IDs #
+
+  except Exception as e:
+    con.rollback()  # Revierte cambios si ocurre algún error en SQL
+    st.error(f"Error al guardar en la base de datos: {e}")
 
 
 # --------------------------------- Cambio de Ventana --------------------------------- #
 
-
-
-
-    
-  if registro_3 or edicion_3 or salir_3 :
+  if registro_4 or historial_4 or salir_4 :
     
     placeholder1_3.empty()
     placeholder2_3.empty()
@@ -105,37 +108,18 @@ st.write("Datos actualizados:")
     placeholder9_3.empty()
     placeholder10_3.empty()
     placeholder11_3.empty()
-    placeholder12_3.empty()
-    placeholder15_3.empty()
-    placeholder18_3.empty()
-    placeholder21_3.empty()
-    
-    if pivot_3==0:
-      
-      placeholder13_3.empty()
-      placeholder16_3.empty()
-      placeholder19_3.empty()
-      placeholder22_3.empty()   
-          
-    else: 
-      
-      placeholder14_3.empty()   
-      placeholder17_3.empty()  
-      placeholder20_3.empty()         
-      placeholder23_3.empty()   
      
-    if registro_3: 
+    if registro_4: 
 
         st.session_state.opcion_menu = "Registro"
         st.rerun()
     
-    elif edicion_3: 
+    elif historial_4: 
     
-        st.session_state.opcion_menu = "Edicion"
+        st.session_state.opcion_menu = "Historial"
         st.rerun()
       
     elif salir_3: 
 
         st.session_state.opcion_menu = None
         st.rerun()
-
