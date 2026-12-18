@@ -144,17 +144,17 @@ def Edicion(nombre):
 
   if registro_4 or historial_4 or salir_4 :
     
-    placeholder1_3.empty()
-    placeholder2_3.empty()
-    placeholder3_3.empty()
-    placeholder4_3.empty()
-    placeholder5_3.empty()   
-    placeholder6_3.empty()
-    placeholder7_3.empty()
-    placeholder8_3.empty()
-    placeholder9_3.empty()
-    placeholder10_3.empty()
-    placeholder11_3.empty()
+    placeholder1_4.empty()
+    placeholder2_4.empty()
+    placeholder3_4.empty()
+    placeholder4_4.empty()
+    placeholder5_4.empty()   
+    placeholder6_4.empty()
+    placeholder7_4.empty()
+    placeholder8_4.empty()
+    placeholder9_4.empty()
+    placeholder10_4.empty()
+    placeholder11_4.empty()
      
     if registro_4: 
 
