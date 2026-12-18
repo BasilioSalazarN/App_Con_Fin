@@ -65,31 +65,29 @@ def Edicion(nombre):
   placeholder10_4 = st.empty()
   data_editado_registros_4 = placeholder10_4.data_editor(data_registros_4, num_rows="fixed",disabled=["id","marca"],hide_index=True,use_container_width=True,key="data_editado_registros_4",)
   
-    if st.button("Guardar cambios", key="btn_guardar_cuentas"):
-    st.write("Datos actualizados:")
-    st.dataframe(data_editado_cuentas_4)
+
 
 # --------------------------------- Botón Único --------------------------------- #
   
-placeholder11_4 = st.empty()
-boton_guardar_4 =placeholder11_4.button("Guardar todos los cambios", key="boton_guardar_4")
+  placeholder11_4 = st.empty()
+  boton_guardar_4 =placeholder11_4.button("Guardar todos los cambios", key="boton_guardar_4")
 
-if boton_guardar_4:
+  if boton_guardar_4:
   
-  try:
+    try:
     
-    sincronizar_tabla_sql(con=con, nombre_tabla="cuentas", df_original=data_cuentas_4, key_editor="data_editado_cuentas_4", columnas_editables=["cuenta", "moneda", "estado"],)
+      sincronizar_tabla_sql(con=con, nombre_tabla="cuentas", df_original=data_cuentas_4, key_editor="data_editado_cuentas_4", columnas_editables=["cuenta", "moneda", "estado"],)
 
-    sincronizar_tabla_sql(con=con,nombre_tabla="categorias",df_original=data_categorias_4,key_editor="data_editado_categorias_4", columnas_editables=["categoria", "sub_categoria", "estado"],)
+      sincronizar_tabla_sql(con=con,nombre_tabla="categorias",df_original=data_categorias_4,key_editor="data_editado_categorias_4", columnas_editables=["categoria", "sub_categoria", "estado"],)
 
-    sincronizar_tabla_sql(con=con,nombre_tabla="registros",df_original=data_registros_4, key_editor="data_editado_registros_4",columnas_editables=["marca","nombre","fecha","cuenta","moneda","categoria","sub_categoria","monto","observaciones",],)
+      sincronizar_tabla_sql(con=con,nombre_tabla="registros",df_original=data_registros_4, key_editor="data_editado_registros_4",columnas_editables=["marca","nombre","fecha","cuenta","moneda","categoria","sub_categoria","monto","observaciones",],)
 
-    st.success("Todos los cambios han sido guardados en la base de datos")
-    st.rerun()  # Recarga las tablas limpiando el estado de edición y trayendo los nuevos IDs #
+      st.success("Todos los cambios han sido guardados en la base de datos")
+      st.rerun()  # Recarga las tablas limpiando el estado de edición y trayendo los nuevos IDs #
 
-  except Exception as e:
-    con.rollback()  # Revierte cambios si ocurre algún error en SQL
-    st.error(f"Error al guardar en la base de datos: {e}")
+    except Exception as e:
+      con.rollback()  # Revierte cambios si ocurre algún error en SQL
+      st.error(f"Error al guardar en la base de datos: {e}")
 
 
 # --------------------------------- Cambio de Ventana --------------------------------- #
