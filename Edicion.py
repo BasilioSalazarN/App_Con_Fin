@@ -10,6 +10,56 @@ import plotly.graph_objects as go
 import plotly.express as px
 from urllib.parse import urlparse
 
+import pandas as pd
+import streamlit as st
+
+# ----------------------- Función de Sincronización ----------------------- #
+def sincronizar_tabla_sql(
+    con, nombre_tabla, df_original, key_editor, columnas_editables
+):
+  cambios = st.session_state.get(key_editor, {})
+  if not cambios:
+    return
+
+  cursor = con.cursor()
+
+  # 1. ELIMINAR filas borradas
+  for idx in cambios.get("deleted_rows", []):
+    row_id = int(df_original.loc[idx, "id"])
+    cursor.execute(f"DELETE FROM {nombre_tabla} WHERE id = %s", (row_id,))
+
+  # 2. ACTUALIZAR filas editadas
+  for idx_str, valores in cambios.get("edited_rows", {}).items():
+    idx = int(idx_str)
+    row_id = int(df_original.loc[idx, "id"])
+    cols = [col for col in valores.keys() if col in columnas_editables]
+    if cols:
+      set_clause = ", ".join([f"{col} = %s" for col in cols])
+      params = [valores[col] for col in cols] + [row_id]
+      cursor.execute(
+          f"UPDATE {nombre_tabla} SET {set_clause} WHERE id = %s", params
+      )
+
+  # 3. INSERTAR filas nuevas
+  for nueva_fila in cambios.get("added_rows", []):
+    cols = [
+        col
+        for col in columnas_editables
+        if col in nueva_fila and pd.notna(nueva_fila[col])
+    ]
+    if cols:
+      columnas_str = ", ".join(cols)
+      placeholders = ", ".join(["%s"] * len(cols))
+      params = [nueva_fila[col] for col in cols]
+      cursor.execute(
+          f"INSERT INTO {nombre_tabla} ({columnas_str}) VALUES"
+          f" ({placeholders})",
+          params,
+      )
+
+  con.commit()
+  cursor.close()
+
 def Edicion(nombre):
 
 # --------------------------------- Conexión, Botones y Memoria --------------------------------- #
