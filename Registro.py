@@ -7,8 +7,6 @@ from datetime import datetime
 from urllib.parse import urlparse
 import pytz
 
-import Historial,Edicion
-
 def Registro(nombre):
   
 # --------------------------------- Conexión, Botones y Memoria --------------------------------- #
