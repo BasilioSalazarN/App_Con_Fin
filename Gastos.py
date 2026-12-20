@@ -78,7 +78,7 @@ def Gastos(nombre):
 
 # --------------------------------- Cambio de Ventana --------------------------------- #
     
-  if historial_2 or edicion_2 or salir_2 :
+  if ingresos_2 or historial_2 or edicion_2 or salir_2 :
     placeholder1_2.empty()
     placeholder2_2.empty()
     placeholder3_2.empty()
