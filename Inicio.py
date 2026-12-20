@@ -54,19 +54,25 @@ placeholder1_1= st.sidebar.empty()
 titulo_1= placeholder1_1.title("Menú")
 
 placeholder2_1 = st.sidebar.empty()
-registro_1 = placeholder2_1.button("Registro",key="registro_1",use_container_width=True)
+ingresos_1 = placeholder2_1.button("Ingresos",key="ingresos_1",use_container_width=True)
 
 placeholder3_1 = st.sidebar.empty()
-historial_1 = placeholder3_1.button("Historial",key="historial_1",use_container_width=True)
+gastos_1 = placeholder3_1.button("Gastos",key="gastos_1",use_container_width=True)
 
 placeholder4_1 = st.sidebar.empty()
-edicion_1 = placeholder4_1.button("Edición",key="edicion_1",use_container_width=True)
+historial_1 = placeholder4_1.button("Historial",key="historial_1",use_container_width=True)
+
+placeholder5_1 = st.sidebar.empty()
+edicion_1 = placeholder5_1.button("Edición",key="edicion_1",use_container_width=True)
 
 if "opcion_menu" not in st.session_state:
     st.session_state.opcion_menu = None
 
-if registro_1:
-    st.session_state.opcion_menu = "Registro"
+elif ingresos_1:
+    st.session_state.opcion_menu = "Ingresos"
+
+elif gastos_1:
+    st.session_state.opcion_menu = "Gastos"
   
 elif historial_1:
     st.session_state.opcion_menu = "Historial"
@@ -82,12 +88,17 @@ if st.session_state.opcion_menu is not None:
     placeholder2_1.empty()
     placeholder3_1.empty()
     placeholder4_1.empty()
+    placeholder5_1.empty()
 
     pivot= pivot + 1
     
-    if st.session_state.opcion_menu == "Registro": 
+    if st.session_state.opcion_menu == "Ingresos": 
                      
-        Registro.Registro("Ismael de Jesús Salazar Núñez")
+        Ingresos.Ingresos("Ismael de Jesús Salazar Núñez")
+
+    elif st.session_state.opcion_menu == "Gastos": 
+                     
+        Gastos.Gastos("Ismael de Jesús Salazar Núñez")
     
     elif st.session_state.opcion_menu == "Historial": 
         
