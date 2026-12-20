@@ -7,7 +7,7 @@ from datetime import datetime
 from urllib.parse import urlparse
 import pytz
 
-def Registro(nombre):
+def Gastos(nombre):
   
 # --------------------------------- Conexión, Botones y Memoria --------------------------------- #
 
@@ -24,46 +24,49 @@ def Registro(nombre):
   titulo= placeholder1_2.title("Menú")
 
   placeholder2_2 = st.sidebar.empty()
-  historial_2 = placeholder2_2.button("Historial",key="historial_2", use_container_width=True)
+  ingresos_2 = placeholder2_2.button("Ingresos",key="ingresos_2", use_container_width=True)
 
   placeholder3_2 = st.sidebar.empty()
-  edicion_2 = placeholder3_2.button("Edición",key="edicion_2",use_container_width=True)
+  historial_2 = placeholder3_2.button("Historial",key="historial_2", use_container_width=True)
 
   placeholder4_2 = st.sidebar.empty()
-  salir_2 = placeholder4_2.button("Salir",key="salir_2",use_container_width=True)
+  edicion_2 = placeholder4_2.button("Edición",key="edicion_2",use_container_width=True)
+
+  placeholder5_2 = st.sidebar.empty()
+  salir_2 = placeholder5_2.button("Salir",key="salir_2",use_container_width=True)
   
-  placeholder5_2 = st.empty()
-  registro_7 = placeholder5_2.title("Registro")
+  placeholder6_2 = st.empty()
+  gastos_2 = placeholder6_2.title("Gastos")
 
   default_date_2=datetime.now(pytz.timezone('America/Guatemala'))
     
-  placeholder6_2= st.empty()
-  fecha_2= placeholder6_2.date_input("Fecha",value=default_date_2,key="fecha_2")
+  placeholder7_2= st.empty()
+  fecha_2= placeholder7_2.date_input("Fecha",value=default_date_2,key="fecha_2")
   
   cuentas_2 = pd.read_sql(f"select cuenta from cuentas where estado='Activo'", con)
-  placeholder7_2 = st.empty()
-  cuenta_2= placeholder7_2.selectbox("Cuenta",cuentas_2,key="cuenta_2")
+  placeholder8_2 = st.empty()
+  cuenta_2= placeholder8_2.selectbox("Cuenta",cuentas_2,key="cuenta_2")
   
   categorias_2 = pd.read_sql("SELECT DISTINCT categoria FROM categorias WHERE estado='Activo'", con)
-  placeholder8_2 = st.empty()
-  categoria_2= placeholder8_2.selectbox("Categoría",categorias_2,key="categoria_2")
+  placeholder9_2 = st.empty()
+  categoria_2= placeholder9_2.selectbox("Categoría",categorias_2,key="categoria_2")
   
   sub_categorias_2 = pd.read_sql(f"SELECT sub_categoria FROM categorias WHERE estado='Activo' AND categoria='{categoria_2}'", con)
-  placeholder9_2 = st.empty()
-  sub_categoria_2= placeholder9_2.selectbox("Subcategoría",sub_categorias_2,key="sub_categoria_2")
+  placeholder10_2 = st.empty()
+  sub_categoria_2= placeholder10_2.selectbox("Subcategoría",sub_categorias_2,key="sub_categoria_2")
   
-  placeholder10_2= st.empty()
-  monto_2= placeholder10_2.number_input("Monto",min_value=0.0,key="monto_2")
-
-  placeholder11_2 = st.empty()
-  observaciones_2 = placeholder11_2.text_input("Observaciones",max_chars=60,key="observaciones_2")
+  placeholder11_2= st.empty()
+  monto_2= placeholder11_2.number_input("Monto",min_value=0.0,key="monto_2")
 
   placeholder12_2 = st.empty()
-  registro_2 = placeholder12_2.button("Generar Registro",key="registro_2")
+  observaciones_2 = placeholder12_2.text_input("Observaciones",max_chars=60,key="observaciones_2")
+
+  placeholder13_2 = st.empty()
+  registro_2 = placeholder13_2.button("Generar Registro",key="registro_2")
   
 # --------------------------------- Registrar --------------------------------- #
 
-  if registro_2:
+  if gastos_2:
     
     marca_2= datetime.now(pytz.timezone('America/Guatemala')).strftime("%Y-%m-%d %H:%M:%S")
     
@@ -88,8 +91,14 @@ def Registro(nombre):
     placeholder10_2.empty()
     placeholder11_2.empty()
     placeholder12_2.empty()
+    placeholder13_2.empty()
+
+    if ingresos_2: 
+    
+        st.session_state.opcion_menu = "Ingresos"
+        st.rerun()
      
-    if historial_2: 
+    elif historial_2: 
     
         st.session_state.opcion_menu = "Historial"
         st.rerun()
