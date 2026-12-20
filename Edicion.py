@@ -77,13 +77,16 @@ def Edicion(nombre):
   titulo= placeholder1_4.title("Menú")
 
   placeholder2_4 = st.sidebar.empty()
-  registro_4 = placeholder2_4.button("Registro",key="registro_3",use_container_width=True)
+  ingresos_4 = placeholder2_4.button("Ingresos",key="ingresos_4",use_container_width=True)
 
   placeholder3_4 = st.sidebar.empty()
-  historial_4 = placeholder3_4.button("Historial",key="edicion_4",use_container_width=True)
+  gastos_4 = placeholder3_4.button("Gastos",key="gastos_4",use_container_width=True)
 
   placeholder4_4 = st.sidebar.empty()
-  salir_4 = placeholder4_4.button("Salir",key="salir_3",use_container_width=True)
+  historial_4 = placeholder4_4.button("Historial",key="edicion_4",use_container_width=True)
+
+  placeholder5_4 = st.sidebar.empty()
+  salir_4 = placeholder5_4.button("Salir",key="salir_4",use_container_width=True)
 
   # --------------------------------- Cuentas --------------------------------- #
   
@@ -97,30 +100,28 @@ def Edicion(nombre):
 
   # --------------------------------- Categorías --------------------------------- #
 
-  placeholder7_4 = st.empty()
-  categorias_4 = placeholder7_4.title("Categorías")
-
-  data_categorias_4 = pd.read_sql("SELECT CAST(id AS INTEGER) AS id, categoria, sub_categoria, estado FROM categorias", con)
-
   placeholder8_4 = st.empty()
-  data_editado_categorias_4 = placeholder8_4.data_editor(data_categorias_4, num_rows="dynamic",disabled=["id"],hide_index=True,use_container_width=True,key="data_editado_categorias_4",)
+  categorias_4 = placeholder8_4.title("Categorías")
+
+  data_categorias_4 = pd.read_sql("SELECT CAST(id AS INTEGER) AS id, categoria, sub_categoria, estado, tipo FROM categorias", con)
+
+  placeholder9_4 = st.empty()
+  data_editado_categorias_4 = placeholder9_4.data_editor(data_categorias_4, num_rows="dynamic",disabled=["id"],hide_index=True,use_container_width=True,key="data_editado_categorias_4",)
   
 # --------------------------------- Registros --------------------------------- #
 
-  placeholder9_4 = st.empty()
-  registros_4 = placeholder9_4.title("Registros")
-
-  data_registros_4 = pd.read_sql("SELECT CAST(id AS INTEGER) as id, marca, nombre, fecha, cuenta, moneda,categoria, sub_categoria, CAST(monto AS FLOAT), observaciones FROM registros", con)
-
   placeholder10_4 = st.empty()
-  data_editado_registros_4 = placeholder10_4.data_editor(data_registros_4, num_rows="fixed",disabled=["id","marca"],hide_index=True,use_container_width=True,key="data_editado_registros_4",)
+  registros_4 = placeholder10_4.title("Registros")
+
+  data_registros_4 = pd.read_sql("SELECT CAST(id AS INTEGER) as id, marca, nombre, fecha, cuenta, moneda,categoria, sub_categoria, CAST(monto AS FLOAT), observaciones, tipo FROM registros", con)
+
+  placeholder11_4 = st.empty()
+  data_editado_registros_4 = placeholder11_4.data_editor(data_registros_4, num_rows="fixed",disabled=["id","marca"],hide_index=True,use_container_width=True,key="data_editado_registros_4",)
   
-
-
 # --------------------------------- Botón Único --------------------------------- #
   
-  placeholder11_4 = st.empty()
-  boton_guardar_4 =placeholder11_4.button("Guardar todos los cambios", key="boton_guardar_4")
+  placeholder12_4 = st.empty()
+  boton_guardar_4 =placeholder12_4.button("Guardar todos los cambios", key="boton_guardar_4")
 
   if boton_guardar_4:
   
@@ -128,9 +129,9 @@ def Edicion(nombre):
     
       sincronizar_tabla_sql(con=con, nombre_tabla="cuentas", df_original=data_cuentas_4, key_editor="data_editado_cuentas_4", columnas_editables=["cuenta", "moneda", "estado"],)
 
-      sincronizar_tabla_sql(con=con,nombre_tabla="categorias",df_original=data_categorias_4,key_editor="data_editado_categorias_4", columnas_editables=["categoria", "sub_categoria", "estado"],)
+      sincronizar_tabla_sql(con=con,nombre_tabla="categorias",df_original=data_categorias_4,key_editor="data_editado_categorias_4", columnas_editables=["categoria", "sub_categoria", "estado","tipo"],)
 
-      sincronizar_tabla_sql(con=con,nombre_tabla="registros",df_original=data_registros_4, key_editor="data_editado_registros_4",columnas_editables=["marca","nombre","fecha","cuenta","moneda","categoria","sub_categoria","monto","observaciones",],)
+      sincronizar_tabla_sql(con=con,nombre_tabla="registros",df_original=data_registros_4, key_editor="data_editado_registros_4",columnas_editables=["marca","nombre","fecha","cuenta","moneda","categoria","sub_categoria","monto","observaciones","tipo",],)
 
       st.success("Todos los cambios han sido guardados en la base de datos")
       st.rerun()  # Recarga las tablas limpiando el estado de edición y trayendo los nuevos IDs #
@@ -142,7 +143,7 @@ def Edicion(nombre):
 
 # --------------------------------- Cambio de Ventana --------------------------------- #
 
-  if registro_4 or historial_4 or salir_4 :
+  if ingresos_4 or gastos_4 or historial_4 or salir_4 :
     
     placeholder1_4.empty()
     placeholder2_4.empty()
@@ -155,10 +156,16 @@ def Edicion(nombre):
     placeholder9_4.empty()
     placeholder10_4.empty()
     placeholder11_4.empty()
+    placeholder12_4.empty()
      
-    if registro_4: 
+    if ingresos_4: 
 
-        st.session_state.opcion_menu = "Registro"
+        st.session_state.opcion_menu = "Ingresos"
+        st.rerun()
+
+    elif gastos_4: 
+
+        st.session_state.opcion_menu = "Gastos"
         st.rerun()
     
     elif historial_4: 
