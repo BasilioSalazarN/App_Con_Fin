@@ -200,8 +200,6 @@ def Historial(nombre):
   placeholder19_3 = st.empty()
   resumen_mes_3=placeholder19_3.subheader("Resumen por Mes")  
 
-  = data_3.groupby(["fecha","tipo"], as_index=False)["monto"].sum()
-
   if pivot_3 == 0 :
        
     placeholder20_3 = st.empty()
