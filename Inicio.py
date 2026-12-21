@@ -3,7 +3,7 @@
 import streamlit as st
 import pandas as pd
 from PIL import Image
-import Ingresos, Gastos, Historias, Edicion
+import Ingresos, Gastos, Historial, Edicion
 
 # --------------------------------- Formato General --------------------------------- #
 
