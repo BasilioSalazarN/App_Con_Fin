@@ -60,13 +60,13 @@ def Historial(nombre):
     cuentas_3 = ["Todas"] + list(pd.read_sql("SELECT DISTINCT cuenta FROM cuentas", con).iloc[:, 0])
     categorias_3 = ["Todas"] + list(pd.read_sql("SELECT DISTINCT categoria FROM categorias", con).iloc[:, 0])
 
-  elif estado_3 == "Ambas" and tipo_3 =! "Ambas":
+  elif estado_3 == "Ambas" and tipo_3 != "Ambas":
     
     cuentas_3 = ["Todas"] + list(pd.read_sql(f"SELECT DISTINCT cuenta FROM cuentas WHERE estado='{estado_3}'", con).iloc[:, 0])
     categorias_3 = ["Todas"] + list(pd.read_sql(f"SELECT DISTINCT categoria FROM categorias WHERE tipo='{tipo_3}'", con).iloc[:, 0])
 
   
-  elif estado_3 =! "Ambas" and tipo_3 == "Ambas":
+  elif estado_3 != "Ambas" and tipo_3 == "Ambas":
     
     cuentas_3 = ["Todas"] + list(pd.read_sql(f"SELECT DISTINCT cuenta FROM cuentas WHERE estado='{estado_3}'", con).iloc[:, 0])
     categorias_3 = ["Todas"] + list(pd.read_sql(f"SELECT DISTINCT categoria FROM categorias WHERE estado='{estado_3}'", con).iloc[:, 0])
