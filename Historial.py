@@ -30,7 +30,7 @@ def Historial(nombre):
   ingresos_3 = placeholder2_3.button("Ingresos",key="ingresos_3",use_container_width=True)
 
   placeholder3_3 = st.sidebar.empty()
-  gastos_3 = placeholder2_3.button("Gastos",key="gastos_3",use_container_width=True)
+  gastos_3 = placeholder3_3.button("Gastos",key="gastos_3",use_container_width=True)
 
   placeholder4_3 = st.sidebar.empty()
   edicion_3 = placeholder4_3.button("Edición",key="edicion_3",use_container_width=True)
