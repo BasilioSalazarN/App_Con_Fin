@@ -289,7 +289,7 @@ else:
 
 # --------------------------------- Cambio de Ventana --------------------------------- #
     
-  if registro_3 or edicion_3 or salir_3 :
+  if ingresos_3 or gastos_3 or edicion_3 or salir_3:
     
     placeholder1_3.empty()
     placeholder2_3.empty()
