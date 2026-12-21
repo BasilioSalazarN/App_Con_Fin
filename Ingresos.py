@@ -66,7 +66,7 @@ def Ingresos(nombre):
   
 # --------------------------------- Registrar --------------------------------- #
 
-  if ingresos_6:
+  if registro_6:
     
     marca_6= datetime.now(pytz.timezone('America/Guatemala')).strftime("%Y-%m-%d %H:%M:%S")
     
