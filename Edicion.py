@@ -100,28 +100,28 @@ def Edicion(nombre):
 
   # --------------------------------- Categorías --------------------------------- #
 
-  placeholder8_4 = st.empty()
-  categorias_4 = placeholder8_4.title("Categorías")
+  placeholder7_4 = st.empty()
+  categorias_4 = placeholder7_4.title("Categorías")
 
   data_categorias_4 = pd.read_sql("SELECT CAST(id AS INTEGER) AS id, categoria, sub_categoria, estado, tipo FROM categorias", con)
 
-  placeholder9_4 = st.empty()
-  data_editado_categorias_4 = placeholder9_4.data_editor(data_categorias_4, num_rows="dynamic",disabled=["id"],hide_index=True,use_container_width=True,key="data_editado_categorias_4",)
+  placeholder8_4 = st.empty()
+  data_editado_categorias_4 = placeholder8_4.data_editor(data_categorias_4, num_rows="dynamic",disabled=["id"],hide_index=True,use_container_width=True,key="data_editado_categorias_4",)
   
 # --------------------------------- Registros --------------------------------- #
 
-  placeholder10_4 = st.empty()
-  registros_4 = placeholder10_4.title("Registros")
+  placeholder9_4 = st.empty()
+  registros_4 = placeholder9_4.title("Registros")
 
   data_registros_4 = pd.read_sql("SELECT CAST(id AS INTEGER) as id, marca, nombre, fecha, cuenta, moneda,categoria, sub_categoria, CAST(monto AS FLOAT), observaciones, tipo FROM registros", con)
 
-  placeholder11_4 = st.empty()
-  data_editado_registros_4 = placeholder11_4.data_editor(data_registros_4, num_rows="fixed",disabled=["id","marca"],hide_index=True,use_container_width=True,key="data_editado_registros_4",)
+  placeholder10_4 = st.empty()
+  data_editado_registros_4 = placeholder10_4.data_editor(data_registros_4, num_rows="fixed",disabled=["id","marca"],hide_index=True,use_container_width=True,key="data_editado_registros_4",)
   
 # --------------------------------- Botón Único --------------------------------- #
   
-  placeholder12_4 = st.empty()
-  boton_guardar_4 =placeholder12_4.button("Guardar todos los cambios", key="boton_guardar_4")
+  placeholder11_4 = st.empty()
+  boton_guardar_4 =placeholder11_4.button("Guardar todos los cambios", key="boton_guardar_4")
 
   if boton_guardar_4:
   
@@ -156,7 +156,6 @@ def Edicion(nombre):
     placeholder9_4.empty()
     placeholder10_4.empty()
     placeholder11_4.empty()
-    placeholder12_4.empty()
      
     if ingresos_4: 
 
