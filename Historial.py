@@ -240,57 +240,58 @@ def Historial(nombre):
       grafico_cuenta = placeholder24_3.plotly_chart(fig_cuenta)
 
 # --------------------------------- Resumen por Categoría --------------------------------- #
-placeholder25_3 = st.empty()
-resumen_categoria_3 = placeholder25_3.subheader("Resumen por Categoría")  
-
-if pivot_3 == 0:
-    placeholder26_3 = st.empty()
-    error_resumen_categoria_3 = placeholder26_3.error('No existen registros para mostrar')
-    
-else:
-
-    data_resumen_categoria_3 = data_3.groupby(["categoria"], as_index=False)["monto"].sum() # Agrupar cada categoría sola #
-
-    totales_tipo_categoria = data_3.groupby(["tipo"], as_index=False)["monto"].sum() # Calcular los totales separados por tipo y los renombramos en la columna "categoria" # 
-    totales_tipo_categoria["categoria"] = "Total " + totales_tipo_categoria["tipo"].astype(str)
-    totales_tipo_categoria = totales_tipo_categoria[["categoria", "monto"]]
-
-    df_final_categoria = pd.concat([data_resumen_categoria_3, totales_tipo_categoria], ignore_index=True) # Unir las categorías individuales con los totales por tipo # 
-   
-    fig_categoria = px.bar(df_final_categoria, x="monto", y="categoria", text="monto", color="categoria")
-    fig_categoria.update_traces(textposition="outside")
-    
-    placeholder27_3 = st.empty()
-    grafico_categoria = placeholder27_3.plotly_chart(fig_categoria)
+  placeholder25_3 = st.empty()
+  resumen_categoria_3 = placeholder25_3.subheader("Resumen por Categoría")  
+  
+  if pivot_3 == 0:
+      placeholder26_3 = st.empty()
+      error_resumen_categoria_3 = placeholder26_3.error('No existen registros para mostrar')
+      
+  else:
+  
+      data_resumen_categoria_3 = data_3.groupby(["categoria"], as_index=False)["monto"].sum() # Agrupar cada categoría sola #
+  
+      totales_tipo_categoria = data_3.groupby(["tipo"], as_index=False)["monto"].sum() # Calcular los totales separados por tipo y los renombramos en la columna "categoria" # 
+      totales_tipo_categoria["categoria"] = "Total " + totales_tipo_categoria["tipo"].astype(str)
+      totales_tipo_categoria = totales_tipo_categoria[["categoria", "monto"]]
+  
+      df_final_categoria = pd.concat([data_resumen_categoria_3, totales_tipo_categoria], ignore_index=True) # Unir las categorías individuales con los totales por tipo # 
+     
+      fig_categoria = px.bar(df_final_categoria, x="monto", y="categoria", text="monto", color="categoria")
+      fig_categoria.update_traces(textposition="outside")
+      
+      placeholder27_3 = st.empty()
+      grafico_categoria = placeholder27_3.plotly_chart(fig_categoria)
 
 # --------------------------------- Resumen por Sub_Categoría --------------------------------- #
-placeholder28_3 = st.empty()
-resumen_sub_categoria_3 = placeholder28_3.subheader("Resumen por Subcategoría")  
 
-if pivot_3 == 0:
-    placeholder29_3 = st.empty()
-    error_resumen_sub_categoria_3 = placeholder29_3.error('No existen registros para mostrar')
-    
-else:
-
-    data_resumen_sub_categoria_3 = data_3.groupby(["sub_categoria"], as_index=False)["monto"].sum() # Agrupar cada categoría sola #
-
-    totales_tipo_sub_categoria = data_3.groupby(["tipo"], as_index=False)["monto"].sum() # Calcular los totales separados por tipo y los renombramos en la columna "categoria" # 
-    totales_tipo_sub_categoria["sub_categoria"] = "Total " + totales_tipo_sub_categoria["tipo"].astype(str)
-    totales_tipo_sub_categoria = totales_tipo_sub_categoria[["sub_categoria", "monto"]]
-
-    df_final_sub_categoria = pd.concat([data_resumen_sub_categoria_3, totales_tipo_sub_categoria], ignore_index=True) # Unir las categorías individuales con los totales por tipo # 
-   
-    fig_sub_categoria = px.bar(df_final_sub_categoria, x="monto", y="sub_categoria", text="monto", color="sub_categoria")
-    fig_sub_categoria.update_traces(textposition="outside")
-    
-    placeholder30_3 = st.empty()
-    grafico_sub_categoria = placeholder30_3.plotly_chart(fig_sub_categoria)
+  placeholder28_3 = st.empty()
+  resumen_sub_categoria_3 = placeholder28_3.subheader("Resumen por Subcategoría")  
+  
+  if pivot_3 == 0:
+      placeholder29_3 = st.empty()
+      error_resumen_sub_categoria_3 = placeholder29_3.error('No existen registros para mostrar')
+      
+  else:
+  
+      data_resumen_sub_categoria_3 = data_3.groupby(["sub_categoria"], as_index=False)["monto"].sum() # Agrupar cada categoría sola #
+  
+      totales_tipo_sub_categoria = data_3.groupby(["tipo"], as_index=False)["monto"].sum() # Calcular los totales separados por tipo y los renombramos en la columna "categoria" # 
+      totales_tipo_sub_categoria["sub_categoria"] = "Total " + totales_tipo_sub_categoria["tipo"].astype(str)
+      totales_tipo_sub_categoria = totales_tipo_sub_categoria[["sub_categoria", "monto"]]
+  
+      df_final_sub_categoria = pd.concat([data_resumen_sub_categoria_3, totales_tipo_sub_categoria], ignore_index=True) # Unir las categorías individuales con los totales por tipo # 
+     
+      fig_sub_categoria = px.bar(df_final_sub_categoria, x="monto", y="sub_categoria", text="monto", color="sub_categoria")
+      fig_sub_categoria.update_traces(textposition="outside")
+      
+      placeholder30_3 = st.empty()
+      grafico_sub_categoria = placeholder30_3.plotly_chart(fig_sub_categoria)
 
 # --------------------------------- Cambio de Ventana --------------------------------- #
     
   if ingresos_3 or gastos_3 or edicion_3 or salir_3:
-    
+
     placeholder1_3.empty()
     placeholder2_3.empty()
     placeholder3_3.empty()
