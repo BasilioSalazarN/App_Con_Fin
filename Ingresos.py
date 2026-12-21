@@ -56,7 +56,7 @@ def Ingresos(nombre):
   sub_categoria_6= placeholder10_6.selectbox("Subcategoría",sub_categorias_6,key="sub_categoria_6")
   
   placeholder11_6= st.empty()
-  monto_6= placeholder11_2.number_input("Monto",min_value=0.0,key="monto_6")
+  monto_6= placeholder11_6.number_input("Monto",min_value=0.0,key="monto_6")
 
   placeholder12_6 = st.empty()
   observaciones_6 = placeholder12_6.text_input("Observaciones",max_chars=60,key="observaciones_6")
