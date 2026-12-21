@@ -66,7 +66,7 @@ def Gastos(nombre):
   
 # --------------------------------- Registrar --------------------------------- #
 
-  if gastos_2:
+  if registro_2:
     
     marca_2= datetime.now(pytz.timezone('America/Guatemala')).strftime("%Y-%m-%d %H:%M:%S")
     
