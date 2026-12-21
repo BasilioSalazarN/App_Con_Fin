@@ -72,7 +72,7 @@ def Gastos(nombre):
     
     moneda_2= pd.read_sql(f"select moneda from cuentas where cuenta ='{cuenta_2}'",con).iloc[0, 0]
     
-    con.cursor().execute(f"INSERT INTO registros (marca,nombre,fecha,cuenta,moneda,categoria,sub_categoria,monto,observaciones,tipo)VALUES('{marca_2}','{nombre}','{fecha_2}','{cuenta_2}','{moneda_2}','{categoria_2}','{sub_categoria_2}','{monto_2}','{observaciones_2}',"Gastos")")
+    con.cursor().execute(f"INSERT INTO registros (marca,nombre,fecha,cuenta,moneda,categoria,sub_categoria,monto,observaciones,tipo)VALUES('{marca_2}','{nombre}','{fecha_2}','{cuenta_2}','{moneda_2}','{categoria_2}','{sub_categoria_2}','{monto_2}','{observaciones_2}','Gastos')")
     con.commit()                                                                                            
     st.success('Registro enviado correctamente')
 
