@@ -27,10 +27,13 @@ def Historial(nombre):
   titulo= placeholder1_3.title("Menú")
 
   placeholder2_3 = st.sidebar.empty()
-  registro_3 = placeholder2_3.button("Registro",key="registro_3",use_container_width=True)
+  ingresos_3 = placeholder2_3.button("Ingresos",key="ingresos_3",use_container_width=True)
 
   placeholder3_3 = st.sidebar.empty()
-  edicion_3 = placeholder3_3.button("Edición",key="edicion_3",use_container_width=True)
+  gastos_3 = placeholder2_3.button("Gastos",key="gastos_3",use_container_width=True)
+
+  placeholder4_3 = st.sidebar.empty()
+  edicion_3 = placeholder4_3.button("Edición",key="edicion_3",use_container_width=True)
 
   placeholder4_3 = st.sidebar.empty()
   salir_3 = placeholder4_3.button("Salir",key="salir_3",use_container_width=True)
@@ -49,21 +52,35 @@ def Historial(nombre):
   placeholder8_3 = st.empty()
   estado_3 = placeholder8_3.selectbox("Estados",options=("Activo","Inactivo","Ambas"),index=0,key="estado_3")
 
-  if estado_3 == "Ambas": # Condicional según el estado #
-    
+  placeholder9_3 = st.empty()
+  tipo_3 = placeholder9_3.selectbox("Tipo",options=("Ingresos","Gastos","Ambas"),index=0,key="tipo_3")
+
+  if estado_3 == "Ambas" and tipo_3 == "Ambas":  # Condicional según el estado y tipo #
+
     cuentas_3 = ["Todas"] + list(pd.read_sql("SELECT DISTINCT cuenta FROM cuentas", con).iloc[:, 0])
     categorias_3 = ["Todas"] + list(pd.read_sql("SELECT DISTINCT categoria FROM categorias", con).iloc[:, 0])
 
-  else: 
+  elif estado_3 == "Ambas" and tipo_3 =! "Ambas":
+    
+    cuentas_3 = ["Todas"] + list(pd.read_sql(f"SELECT DISTINCT cuenta FROM cuentas WHERE estado='{estado_3}'", con).iloc[:, 0])
+    categorias_3 = ["Todas"] + list(pd.read_sql(f"SELECT DISTINCT categoria FROM categorias WHERE tipo='{tipo_3}'", con).iloc[:, 0])
+
+  
+  elif estado_3 =! "Ambas" and tipo_3 == "Ambas":
     
     cuentas_3 = ["Todas"] + list(pd.read_sql(f"SELECT DISTINCT cuenta FROM cuentas WHERE estado='{estado_3}'", con).iloc[:, 0])
     categorias_3 = ["Todas"] + list(pd.read_sql(f"SELECT DISTINCT categoria FROM categorias WHERE estado='{estado_3}'", con).iloc[:, 0])
 
-  placeholder9_3 = st.empty() 
-  cuenta_3 = placeholder9_3.multiselect("Cuenta",options=cuentas_3,key="cuenta_3")
-  
+  else: 
+    
+    cuentas_3 = ["Todas"] + list(pd.read_sql(f"SELECT DISTINCT cuenta FROM cuentas WHERE estado='{estado_3}'", con).iloc[:, 0])
+    categorias_3 = ["Todas"] + list(pd.read_sql(f"SELECT DISTINCT categoria FROM categorias WHERE estado='{estado_3}' AND tipo='{tipo_3}'", con).iloc[:, 0])
+
   placeholder10_3 = st.empty() 
-  categoria_3 = placeholder10_3.multiselect("Categoría",options=categorias_3,key="categoria_3")
+  cuenta_3 = placeholder10_3.multiselect("Cuenta",options=cuentas_3,key="cuenta_3")
+  
+  placeholder11_3 = st.empty() 
+  categoria_3 = placeholder11_3.multiselect("Categoría",options=categorias_3,key="categoria_3")
 
   if "Todas" in categoria_3:  # Toma todas las categorías de lista_categorias (quitando "Todas" de la lista) #
    
@@ -82,8 +99,8 @@ def Historial(nombre):
     
     sub_categorias_3 = ["Todas"]
 
-  placeholder11_3 = st.empty()
-  sub_categoria_3 = placeholder11_3.multiselect("Subcategoría", options=sub_categorias_3, key="sub_categoria_3")
+  placeholder12_3 = st.empty()
+  sub_categoria_3 = placeholder12_3.multiselect("Subcategoría", options=sub_categorias_3, key="sub_categoria_3")
 
   if cuenta_3 and sub_categoria_3:
 
@@ -92,7 +109,7 @@ def Historial(nombre):
       sub_categorias_validas_3 = ", ".join([f"'{r}'" for r in [s for s in sub_categorias_3 if s != "Todas"]])
       data_3 = pd.read_sql(
           "SELECT CAST(id AS INTEGER), marca, nombre, fecha, cuenta, moneda,"
-          " categoria, sub_categoria, CAST(monto AS FLOAT), observaciones FROM"
+          " categoria, sub_categoria, CAST(monto AS FLOAT), observaciones, tipo FROM"
           f" registros WHERE fecha >= '{fecha_de_inicio_3}' AND fecha <="
           f" '{fecha_de_finalizacion_3}' AND cuenta IN ({cuentas_validas_3})"
           f" AND sub_categoria IN ({sub_categorias_validas_3})",
@@ -104,7 +121,7 @@ def Historial(nombre):
       sub_categorias_validas_3 = ", ".join([f"'{r}'" for r in [s for s in sub_categoria_3]])
       data_3 = pd.read_sql(
           "SELECT CAST(id AS INTEGER), marca, nombre, fecha, cuenta, moneda,"
-          " categoria, sub_categoria, CAST(monto AS FLOAT), observaciones FROM"
+          " categoria, sub_categoria, CAST(monto AS FLOAT), observaciones, tipo FROM"
           f" registros WHERE fecha >= '{fecha_de_inicio_3}' AND fecha <="
           f" '{fecha_de_finalizacion_3}' AND cuenta IN ({cuentas_validas_3})"
           f" AND sub_categoria IN ({sub_categorias_validas_3})",
@@ -116,7 +133,7 @@ def Historial(nombre):
       sub_categorias_validas_3 = ", ".join([f"'{r}'" for r in [s for s in sub_categorias_3 if s != "Todas"]])
       data_3 = pd.read_sql(
           "SELECT CAST(id AS INTEGER), marca, nombre, fecha, cuenta, moneda,"
-          " categoria, sub_categoria, CAST(monto AS FLOAT), observaciones FROM"
+          " categoria, sub_categoria, CAST(monto AS FLOAT), observaciones, tipo FROM"
           f" registros WHERE fecha >= '{fecha_de_inicio_3}' AND fecha <="
           f" '{fecha_de_finalizacion_3}' AND cuenta IN ({cuentas_validas_3})"
           f" AND sub_categoria IN ({sub_categorias_validas_3})",
@@ -129,7 +146,7 @@ def Historial(nombre):
 
       query = f"""
             SELECT CAST(id AS INTEGER), marca, nombre, fecha, cuenta, moneda,
-                   categoria, sub_categoria, CAST(monto AS FLOAT), observaciones 
+                   categoria, sub_categoria, CAST(monto AS FLOAT), observaciones, tipo
             FROM registros 
             WHERE fecha >= '{fecha_de_inicio_3}' 
               AND fecha <= '{fecha_de_finalizacion_3}' 
@@ -141,84 +158,124 @@ def Historial(nombre):
   
   else:
     data_3 = pd.DataFrame(
-        columns=["id","marca","nombre","fecha","cuenta","moneda","categoria","sub_categoria","monto","observaciones",])
+        columns=["id","marca","nombre","fecha","cuenta","moneda","categoria","sub_categoria","monto","observaciones","tipo",])
   
 # --------------------------------- Registros --------------------------------- #
 
-  placeholder12_3 = st.empty()
-  registros_3=placeholder12_3.subheader("Registros")   
+  placeholder13_3 = st.empty()
+  registros_3=placeholder13_3.subheader("Registros")   
   pivot_3=len(data_3.iloc[:,0])
 
   if pivot_3==0:
        
-    placeholder13_3 = st.empty()
-    error_registros_3= placeholder13_3.error('No existen registros para mostrar')
+    placeholder14_3 = st.empty()
+    error_registros_3= placeholder14_3.error('No existen registros para mostrar')
 
   else:
 
-    placeholder14_3 = st.empty()
-    historial_registros_3=placeholder14_3.dataframe(data=data_3)
+    placeholder15_3 = st.empty()
+    historial_registros_3=placeholder15_3.dataframe(data=data_3)
     
 # --------------------------------- Resumen por Fecha --------------------------------- #
 
-  placeholder15_3 = st.empty()
-  resumen_fecha_3=placeholder15_3.subheader("Resumen por Fecha")  
+  placeholder16_3 = st.empty()
+  resumen_fecha_3=placeholder16_3.subheader("Resumen por Fecha")  
 
-  data_resumen_fecha_3 = data_3.groupby(["fecha"], as_index=False)["monto"].sum()
+  data_resumen_fecha_3 = data_3.groupby(["fecha","tipo"], as_index=False)["monto"].sum()
 
   if pivot_3 == 0 :
        
-    placeholder16_3 = st.empty()
-    error_resumen_fecha_3= placeholder16_3.error('No existen registros para mostrar')
+    placeholder17_3 = st.empty()
+    error_resumen_fecha_3= placeholder17_3.error('No existen registros para mostrar')
 
   else:
                    
-    fig_cuenta = px.bar(data_resumen_fecha_3, x="fecha", y="monto", text="monto", barmode="group")
-    fig_cuenta.update_traces(textposition="outside")
-    placeholder17_3 = st.empty()
-    grafico_cuenta= placeholder17_3.plotly_chart(fig_cuenta)
-      
-# --------------------------------- Resumen por Cuenta --------------------------------- #
+    fig_fecha= px.bar(data_resumen_fecha_3, x="fecha", y="monto", color="tipo", text="monto", barmode="group")
+    fig_fecha.update_traces(textposition="outside")
+    placeholder18_3 = st.empty()
+    grafico_fecha= placeholder18_3.plotly_chart(fig_fecha)
 
-  placeholder18_3 = st.empty()
-  resumen_cuenta_3=placeholder18_3.subheader("Resumen por Cuenta")  
+# --------------------------------- Resumen por Mes --------------------------------- #
 
-  data_resumen_cuenta_3 = data_3.groupby(["cuenta"], as_index=False)["monto"].sum()
+  placeholder19_3 = st.empty()
+  resumen_mes_3=placeholder19_3.subheader("Resumen por Mes")  
+
+  = data_3.groupby(["fecha","tipo"], as_index=False)["monto"].sum()
 
   if pivot_3 == 0 :
        
-    placeholder19_3 = st.empty()
-    error_resumen_cuenta_3= placeholder19_3.error('No existen registros para mostrar')
+    placeholder20_3 = st.empty()
+    error_resumen_fecha_3= placeholder20_3.error('No existen registros para mostrar')
 
   else:
-         
-    total_cuenta = pd.DataFrame({"cuenta": ["Total"],"monto": [data_resumen_cuenta_3["monto"].sum()]})
-   
-    fig_cuenta = px.bar(pd.concat([data_resumen_cuenta_3, total_cuenta], ignore_index=True), x="monto", y="cuenta", text="monto", color="cuenta")
+          
+    df_mes = data_3.copy() # Creamos una copia para no alterar el DataFrame original y extraemos Año-Mes #
+    df_mes["mes"] = pd.to_datetime(df_mes["fecha"]).dt.to_period("M").astype(str)
+
+    data_resumen_mes_3 = (df_mes.groupby(["mes", "tipo"], as_index=False)["monto"].sum().sort_values("mes"))
+
+    fig_cuenta = px.bar(data_resumen_mes_3, x="mes", y="monto", color="tipo", text="monto", barmode="group")
     fig_cuenta.update_traces(textposition="outside")
-    placeholder20_3 = st.empty()
-    grafico_cuenta= placeholder20_3.plotly_chart(fig_cuenta)
+    fig_cuenta.update_xaxes(type="category") # Evita que Plotly agregue decimales o días al eje X # 
+
+    placeholder21_3 = st.empty()
+    grafico_cuenta = placeholder21_3.plotly_chart(fig_cuenta)
+
+# --------------------------------- Resumen por Cuenta --------------------------------- #
+
+  placeholder22_3 = st.empty()
+  resumen_cuenta_3 = placeholder22_3.subheader("Resumen por Cuenta")
+  
+  if pivot_3 == 0:
+      placeholder23_3 = st.empty()
+      error_resumen_cuenta_3 = placeholder23_3.error('No existen registros para mostrar')
+  
+  else:
+
+      tabla_pivote_cuenta = pd.pivot_table(data_3,values="monto",index="cuenta",columns="tipo",aggfunc="sum",fill_value=0,margins=True,margins_name="Total").drop(columns=["Total"]) # Agrupar por cuenta con columnas diferentes por tipo y fila de Total por tipo #
+  
+      df_grafico_cuenta = tabla_pivote_cuenta.reset_index().melt(id_vars="cuenta", var_name="tipo", value_name="monto") # Pasar a formato largo para que Plotly grafique barras agrupadas por tipo #
+  
+      fig_cuenta = px.bar(df_grafico_cuenta, x="monto",y="cuenta", text="monto", color="tipo", barmode="group", orientation="h")
+      fig_cuenta.update_traces(textposition="outside")    
+      placeholder24_3 = st.empty()
+      grafico_cuenta = placeholder24_3.plotly_chart(fig_cuenta)
 
 # --------------------------------- Resumen por Categoría --------------------------------- #
 
-  placeholder21_3 = st.empty()
-  resumen_categoria_3=placeholder21_3.subheader("Resumen por Categoría")  
+# --------------------------------- Resumen por Categoría --------------------------------- #
+placeholder21_3 = st.empty()
+resumen_categoria_3 = placeholder21_3.subheader("Resumen por Categoría")  
 
-  data_resumen_categoria_3 = data_3.groupby(["categoria"], as_index=False)["monto"].sum()
-
-  if pivot_3 == 0 :
-       
+if pivot_3 == 0:
     placeholder22_3 = st.empty()
-    error_resumen_categoria_3= placeholder22_3.error('No existen registros para mostrar')
+    error_resumen_categoria_3 = placeholder22_3.error('No existen registros para mostrar')
     
-  else:
-         
-    total_categoria = pd.DataFrame({"categoria": ["Total"],"monto": [data_resumen_cuenta_3["monto"].sum()]})
+else:
+    # 1. Agrupamos cada categoría sola
+    data_resumen_categoria_3 = data_3.groupby(["categoria"], as_index=False)["monto"].sum()
+
+    # 2. Calculamos los totales separados por tipo y los renombramos en la columna "categoria"
+    totales_tipo = data_3.groupby(["tipo"], as_index=False)["monto"].sum()
+    totales_tipo["categoria"] = "Total " + totales_tipo["tipo"].astype(str)
+    totales_tipo = totales_tipo[["categoria", "monto"]]
+
+    # 3. Unimos las categorías individuales con los totales por tipo
+    df_final_categoria = pd.concat([data_resumen_categoria_3, totales_tipo], ignore_index=True)
    
-    fig_categoria = px.bar(pd.concat([data_resumen_categoria_3, total_categoria], ignore_index=True), x="monto", y="categoria", text="monto", color="categoria")
+    # 4. Graficamos manteniendo tu estilo original
+    fig_categoria = px.bar(
+        df_final_categoria, 
+        x="monto", 
+        y="categoria", 
+        text="monto", 
+        color="categoria"
+    )
     fig_categoria.update_traces(textposition="outside")
+    
     placeholder23_3 = st.empty()
-    grafico_categoria= placeholder23_3.plotly_chart(fig_categoria)
+    grafico_categoria = placeholder23_3.plotly_chart(fig_categoria)
+
       
 # --------------------------------- Cambio de Ventana --------------------------------- #
     
