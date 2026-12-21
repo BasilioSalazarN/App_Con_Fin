@@ -173,7 +173,7 @@ def Edicion(nombre):
         st.session_state.opcion_menu = "Historial"
         st.rerun()
       
-    elif salir_3: 
+    elif salir_4: 
 
         st.session_state.opcion_menu = None
         st.rerun()
