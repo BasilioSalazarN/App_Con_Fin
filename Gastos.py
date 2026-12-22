@@ -47,7 +47,7 @@ def Gastos(nombre):
   placeholder8_2 = st.empty()
   cuenta_2= placeholder8_2.selectbox("Cuenta",cuentas_2,key="cuenta_2")
   
-  categorias_2 = pd.read_sql("SELECT DISTINCT categoria FROM categorias WHERE estado='Activo'", con)
+  categorias_2 = pd.read_sql("SELECT DISTINCT categoria FROM categorias WHERE estado='Activo' AND tipo='Gastos'"", con)
   placeholder9_2 = st.empty()
   categoria_2= placeholder9_2.selectbox("Categoría",categorias_2,key="categoria_2")
   
